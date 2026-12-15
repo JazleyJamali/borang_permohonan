@@ -121,10 +121,31 @@ if (!mysqli_query($db, $sql_jadual)) {
     gagal('Gagal cipta jadual: ' . mysqli_error($db));
 }
 
-// SIMPAN DATA MYSQL MENGGUNAKAN PREPARED STATEMENT
-$sql = "INSERT INTO permohonan
-        (nama, no_matrik, email, no_telefon)
-        VALUES (?, ?, ?, ?)";
+
+// SEMAK DATA DALAM MYSQL
+$semak = mysqli_query($db, "SELECT id FROM permohonan WHERE id = 1");
+
+if (!$semak) {
+    gagal('Gagal semak data: ' . mysqli_error($db));
+}
+
+// Jika data sudah ada, UPDATE
+if (mysqli_num_rows($semak) > 0) {
+
+    $sql = "UPDATE permohonan SET
+                nama = ?,
+                no_matrik = ?,
+                email = ?,
+                no_telefon = ?
+            WHERE id = 1";
+
+} else {
+
+    // Jika belum ada data, INSERT
+    $sql = "INSERT INTO permohonan
+            (id, nama, no_matrik, email, no_telefon)
+            VALUES (1, ?, ?, ?, ?)";
+}
 
 $stmt = mysqli_prepare($db, $sql);
 
@@ -145,6 +166,11 @@ if (!mysqli_stmt_execute($stmt)) {
     gagal('Gagal simpan data: ' . mysqli_stmt_error($stmt));
 }
 
+// Pastikan hanya satu rekod disimpan
+if (!mysqli_query($db, "DELETE FROM permohonan WHERE id <> 1")) {
+    gagal('Gagal mengemas kini rekod: ' . mysqli_error($db));
+}
+
 // Tutup sambungan
 mysqli_stmt_close($stmt);
 mysqli_close($db);
@@ -152,5 +178,6 @@ mysqli_close($db);
 // Kembali ke halaman utama
 header('Location: index.php?sumber=session');
 exit;
+
 
 ?>

@@ -92,7 +92,6 @@
                         name="no_matrik"
                         value="<?php echo h($data['no_matrik']); ?>"
                         placeholder="Masukkan nombor matrik"
-                        required
                     >
 
                     <?php mesej('no_matrik'); ?>

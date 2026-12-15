@@ -69,7 +69,7 @@ if (isset($_SESSION['ralat'])) {
 
         mysqli_set_charset($db, 'utf8mb4');
 
-        $hasil = mysqli_query($db, "SELECT * FROM permohonan ORDER BY id DESC");
+        $hasil = mysqli_query($db, "SELECT * FROM permohonan WHERE id = 1");
 
         if ($hasil) {
 
