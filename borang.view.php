@@ -52,9 +52,6 @@
 
             <hr>
 
-            <h5 class="mb-4">
-                Sila Isi Maklumat Permohonan
-            </h5>
 
             <!-- BORANG -->
             <form action="proses.php" method="post" novalidate>
@@ -72,7 +69,6 @@
                         name="nama"
                         value="<?php echo h($data['nama']); ?>"
                         placeholder="Masukkan nama anda"
-                        required
                     >
 
                     <?php mesej('nama'); ?>
@@ -111,7 +107,6 @@
                         name="email"
                         value="<?php echo h($data['email']); ?>"
                         placeholder="Masukkan email"
-                        required
                     >
 
                     <?php mesej('email'); ?>
@@ -131,7 +126,6 @@
                         name="no_telefon"
                         value="<?php echo h($data['no_telefon']); ?>"
                         placeholder="Masukkan nombor telefon"
-                        required
                     >
 
                     <?php mesej('no_telefon'); ?>
